@@ -409,3 +409,8 @@ table.reg tr.detail td { background: color-mix(in srgb, var(--pc) 12%, var(--sur
 
 table.reg.static { min-width: 680px; }
 table.reg.static tbody tr:nth-child(even) td { background: color-mix(in srgb, var(--tint) 45%, transparent); }
+
+/* Hero: lighter slate navy in the light theme. Dark theme keeps the deep navy. */
+.hero { --navy: #2B3B52; --navy-2: #354760; --navy-muted: #C7D0DC; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .hero { --navy: #0D121A; --navy-2: #161E29; --navy-muted: #A3AEBC; } }
+:root[data-theme="dark"] .hero { --navy: #0D121A; --navy-2: #161E29; --navy-muted: #A3AEBC; }
