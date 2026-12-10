@@ -74,9 +74,9 @@ body = f"""{topbar(0, nav)}
 <section class="hero" id="top"><div class="wrap">
 <div class="me">
 <div class="me-id"><div class="photo"><img src="{e(PERSON["headshot"])}" alt="Portrait of {e(PERSON["name"])}" width="132" height="132" data-fallback="EB"></div>
-<div><h1>{e(PERSON["name"])}</h1><div class="role">GRC Enthusiast · 5 years experience</div><div class="loc">{e(PERSON["location"])}</div></div></div>
+<div><h1>{e(PERSON["name"])}</h1><div class="role">GRC Analyst · 5 years experience</div><div class="loc">{e(PERSON["location"])}</div></div></div>
 <p class="thesis">I turn security gaps into <em>decisions leaders can act on.</em></p>
-<p class="bio">I've spent about five years in enterprise IT, most recently as a help desk analyst handling access requests, account lifecycle and endpoint issues. That work showed me where controls break down in practice: the leaver account nobody disabled, the admin role nobody reviewed, the backup nobody tested. I now apply that view to governance, risk and compliance.</p>
+<p class="bio">I have about five years in information security and governance, risk and compliance. I spent four years as an Information Security Analyst at Curai Health, a healthcare technology company, running NIST CSF and HIPAA risk assessments, supporting HIPAA and SOC 2 audit readiness, and reviewing user access. I now work as a GRC Analyst at DuraServ, assessing IT controls and maintaining the risk register. I started my career on the help desk, which taught me where controls break down in practice: the leaver account nobody disabled, the admin role nobody reviewed, the backup nobody tested.</p>
 <p class="bio">This portfolio is a complete security assurance program for one fictional healthcare company: five connected assessments and {total_records} documented records, each tied to a risk, an owner and a date.</p>
 <div class="creds">{creds_html}</div>
 <div class="hero-actions"><a class="btn" href="#work">View the dashboards</a>{li_btn}<a class="btn ghost" href="{e(PERSON["github"])}" target="_blank" rel="noopener">GitHub</a></div>
@@ -137,7 +137,7 @@ body = f"""{topbar(0, nav)}
 <li>ITGC testing <span>· sampling, workpapers, findings</span></li><li>POA&amp;M and remediation tracking</li></ul></div>
 <div><h3>Technical foundation</h3><ul>
 <li>Entra ID and Active Directory <span>· access lifecycle, MFA, PIM</span></li>
-<li>Microsoft 365 and Intune</li><li>Vulnerability management <span>· CVSS, SLAs</span></li><li>Enterprise IT support <span>· ~5 years</span></li></ul></div>
+<li>Microsoft 365 and Intune</li><li>Vulnerability management <span>· CVSS, SLAs</span></li><li>Information security &amp; GRC <span>· ~5 years</span></li></ul></div>
 </div>
 </div></section>
 
@@ -152,7 +152,7 @@ body = f"""{topbar(0, nav)}
 {footer()}"""
 
 write("index.html", page(f"{PERSON['name']} | GRC Portfolio",
-      f"{PERSON['name']}, GRC enthusiast with 5 years experience. Five connected GRC assessments for a fictional healthcare company: enterprise risk, NIST CSF 2.0 gap assessment, ITGC audit, vulnerability management and third-party risk.",
+      f"{PERSON['name']}, GRC analyst with 5 years experience. Five connected GRC assessments for a fictional healthcare company: enterprise risk, NIST CSF 2.0 gap assessment, ITGC audit, vulnerability management and third-party risk.",
       body, depth=0))
 
 # 404 page for GitHub Pages

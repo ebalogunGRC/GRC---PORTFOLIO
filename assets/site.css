@@ -1,33 +1,33 @@
-/* Layout: navy hero band introducing Emmanuel, then the program. Each project page is a dashboard:
+/* Palette: charcoal-navy with steel blue and muted, desaturated workstream colours. Layout: navy hero band introducing Emmanuel, then the program. Each project page is a dashboard:
    colored header band (one hue per workstream) → KPI tiles + charts → findings → register → method. */
 :root {
-  --paper: #F2F5F8; --surface: #FFFFFF; --ink: #0F2233; --muted: #4B5D6E; --rule: #D5DDE5; --tint: #E7EDF3;
-  --navy: #0F2A44; --navy-2: #163A5C; --on-navy: #F3F7FB; --navy-muted: #AFC2D4;
-  --accent: #0F8C83; --accent-ink: #0B6E67; --accent-soft: #D3EFEB; --gold: #E3A21A; --on-accent: #FFFFFF;
-  --info: #1C7ED6; --crit: #C92A2A; --high: #E8590C; --mod: #D19A00; --low: #2B8A3E; --none: #8796A5;
-  --crit-soft: #FBE0E0; --high-soft: #FDE7D8; --mod-soft: #FBF0CC; --low-soft: #DDF1E1; --none-soft: #E6EBF0;
-  --p1: #D9480F; --p2: #0B7285; --p3: #5F3DC4; --p4: #C92A2A; --p5: #9C36B5; --p6: #1864AB; --p7: #2B8A3E; --p8: #A61E4D; --p9: #364FC7;
+  --paper: #F5F6F8; --surface: #FFFFFF; --ink: #1A2230; --muted: #566273; --rule: #DCE0E6; --tint: #EEF0F3;
+  --navy: #17202D; --navy-2: #222D3D; --on-navy: #F2F4F7; --navy-muted: #A9B3C1;
+  --accent: #2D5A84; --accent-ink: #244A6E; --accent-soft: #E1E9F1; --gold: #C2A36B; --on-accent: #FFFFFF;
+  --info: #4A6F96; --crit: #A93A32; --high: #B8642E; --mod: #A88A2E; --low: #3D7356; --none: #8A94A3;
+  --crit-soft: #F4E3E1; --high-soft: #F4E8DE; --mod-soft: #F2ECDA; --low-soft: #E0ECE5; --none-soft: #E9ECF0;
+  --p1: #2D5A84; --p2: #33665F; --p3: #4F4A6E; --p4: #7A3B3B; --p5: #3F5F73; --p6: #3F5F73; --p7: #44664E; --p8: #6E4058; --p9: #3E4C78;
   --pc: var(--accent);
   --display: "Public Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
   --body: "Public Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  --radius: 10px;
+  --radius: 8px;
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
-  --paper: #0B141C; --surface: #121E29; --ink: #E5EDF3; --muted: #9DB0C1; --rule: #253545; --tint: #182733;
-  --navy: #0A1B2B; --navy-2: #12293F; --on-navy: #EEF4F9; --navy-muted: #A3B7CA;
-  --accent: #4FD1C5; --accent-ink: #6EDDD2; --accent-soft: #123A37; --gold: #F2B84B; --on-accent: #08131A;
-  --info: #4DABF7; --crit: #FF6B6B; --high: #FF922B; --mod: #FCC419; --low: #51CF66; --none: #7D8D9C;
-  --crit-soft: #3D1A1C; --high-soft: #3D2614; --mod-soft: #3A3010; --low-soft: #15321D; --none-soft: #1F2C38;
-  --p1: #FF8A4C; --p2: #3BC9DB; --p3: #9775FA; --p4: #FF6B6B; --p5: #DA77F2; --p6: #4DABF7; --p7: #69DB7C; --p8: #F06595; --p9: #748FFC;
+  --paper: #10151C; --surface: #171E27; --ink: #E4E8ED; --muted: #9AA5B3; --rule: #28323F; --tint: #1D2530;
+  --navy: #0D121A; --navy-2: #161E29; --on-navy: #EEF1F5; --navy-muted: #A3AEBC;
+  --accent: #7FA6CC; --accent-ink: #9BBBDA; --accent-soft: #1E2C3B; --gold: #D2B784; --on-accent: #0D121A;
+  --info: #8AA8C8; --crit: #E08178; --high: #E0A06E; --mod: #D7BE6E; --low: #7FB894; --none: #7F8A99;
+  --crit-soft: #3A2223; --high-soft: #3A2C20; --mod-soft: #36301C; --low-soft: #1D3226; --none-soft: #222A35;
+  --p1: #7FA6CC; --p2: #7FB3AA; --p3: #A49DCB; --p4: #D08F8F; --p5: #8DAFC4; --p6: #8DAFC4; --p7: #8FB89A; --p8: #C694AE; --p9: #95A3D6;
   color-scheme: dark; } }
 :root[data-theme="dark"] {
-  --paper: #0B141C; --surface: #121E29; --ink: #E5EDF3; --muted: #9DB0C1; --rule: #253545; --tint: #182733;
-  --navy: #0A1B2B; --navy-2: #12293F; --on-navy: #EEF4F9; --navy-muted: #A3B7CA;
-  --accent: #4FD1C5; --accent-ink: #6EDDD2; --accent-soft: #123A37; --gold: #F2B84B; --on-accent: #08131A;
-  --info: #4DABF7; --crit: #FF6B6B; --high: #FF922B; --mod: #FCC419; --low: #51CF66; --none: #7D8D9C;
-  --crit-soft: #3D1A1C; --high-soft: #3D2614; --mod-soft: #3A3010; --low-soft: #15321D; --none-soft: #1F2C38;
-  --p1: #FF8A4C; --p2: #3BC9DB; --p3: #9775FA; --p4: #FF6B6B; --p5: #DA77F2; --p6: #4DABF7; --p7: #69DB7C; --p8: #F06595; --p9: #748FFC;
+  --paper: #10151C; --surface: #171E27; --ink: #E4E8ED; --muted: #9AA5B3; --rule: #28323F; --tint: #1D2530;
+  --navy: #0D121A; --navy-2: #161E29; --on-navy: #EEF1F5; --navy-muted: #A3AEBC;
+  --accent: #7FA6CC; --accent-ink: #9BBBDA; --accent-soft: #1E2C3B; --gold: #D2B784; --on-accent: #0D121A;
+  --info: #8AA8C8; --crit: #E08178; --high: #E0A06E; --mod: #D7BE6E; --low: #7FB894; --none: #7F8A99;
+  --crit-soft: #3A2223; --high-soft: #3A2C20; --mod-soft: #36301C; --low-soft: #1D3226; --none-soft: #222A35;
+  --p1: #7FA6CC; --p2: #7FB3AA; --p3: #A49DCB; --p4: #D08F8F; --p5: #8DAFC4; --p6: #8DAFC4; --p7: #8FB89A; --p8: #C694AE; --p9: #95A3D6;
   color-scheme: dark; }
 .p1 { --pc: var(--p1); } .p2 { --pc: var(--p2); } .p3 { --pc: var(--p3); } .p4 { --pc: var(--p4); }
 .p5 { --pc: var(--p5); } .p6 { --pc: var(--p6); } .p7 { --pc: var(--p7); } .p8 { --pc: var(--p8); } .p9 { --pc: var(--p9); }
@@ -62,7 +62,7 @@ p { margin: 0; }
   backdrop-filter: saturate(1.4) blur(10px); -webkit-backdrop-filter: saturate(1.4) blur(10px); border-bottom: 1px solid var(--rule); }
 .topbar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 68px; }
 .brand { display: flex; align-items: center; gap: 11px; text-decoration: none; color: var(--ink); min-width: 0; }
-.brand .mark { width: 38px; height: 38px; border-radius: 9px; background: linear-gradient(135deg, var(--navy-2), var(--accent)); color: #fff;
+.brand .mark { width: 38px; height: 38px; border-radius: 9px; background: var(--navy); color: #fff;
   display: grid; place-items: center; font: 700 0.85rem var(--mono); flex: none; }
 .brand b { display: block; font-weight: 750; font-size: 1.05rem; line-height: 1.2; white-space: nowrap; }
 .brand small { display: block; font-size: 0.8rem; color: var(--muted); line-height: 1.2; white-space: nowrap; }
@@ -90,7 +90,7 @@ section { padding-block: 80px; }
 
 /* Hero (who I am) */
 .hero { background: var(--navy); color: var(--on-navy); padding-block: 64px 72px; position: relative; overflow: hidden; }
-.hero::after { content: ""; position: absolute; inset: auto -10% -60% 40%; height: 120%; background: radial-gradient(closest-side, color-mix(in srgb, var(--accent) 30%, transparent), transparent);
+.hero::after { content: ""; position: absolute; inset: auto -10% -60% 40%; height: 120%; background: radial-gradient(closest-side, color-mix(in srgb, var(--accent) 14%, transparent), transparent);
   pointer-events: none; }
 .hero .wrap { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 56px; align-items: start; position: relative; z-index: 1; }
 .me { display: grid; gap: 22px; min-width: 0; }
@@ -99,7 +99,7 @@ section { padding-block: 80px; }
   display: grid; place-items: center; font: 700 2.2rem var(--mono); color: var(--on-navy); }
 .photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 22%; display: block; }
 .me-id h1 { font-size: clamp(2.2rem, 4.6vw, 3.4rem); }
-.me-id .role { font-size: 1.15rem; color: var(--accent); font-weight: 650; margin-top: 6px; }
+.me-id .role { font-size: 1.15rem; color: var(--on-navy); font-weight: 650; margin-top: 6px; }
 .me-id .loc { font-size: 0.95rem; color: var(--navy-muted); margin-top: 2px; }
 .me .thesis { font-size: clamp(1.35rem, 2.4vw, 1.75rem); font-weight: 700; line-height: 1.3; max-width: 30ch; color: var(--on-navy); }
 .me .thesis em { font-style: normal; color: var(--gold); }
@@ -222,7 +222,7 @@ footer.site p { max-width: 80ch; }
 .p-head { background: var(--pc); color: #fff; padding-block: 44px 40px; position: relative; overflow: hidden; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .p-head { background: color-mix(in srgb, var(--pc) 42%, var(--paper)); } }
 :root[data-theme="dark"] .p-head { background: color-mix(in srgb, var(--pc) 42%, var(--paper)); }
-.p-head::after { content: ""; position: absolute; right: -6%; top: -40%; width: 46%; aspect-ratio: 1; border-radius: 50%; background: rgba(255,255,255,0.07); pointer-events: none; }
+
 .p-head .wrap { display: grid; gap: 16px; position: relative; z-index: 1; }
 .crumbs { display: flex; flex-wrap: wrap; gap: 8px; font-size: 0.95rem; color: rgba(255,255,255,0.85); }
 .crumbs a { color: #fff; }

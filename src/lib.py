@@ -43,7 +43,7 @@ def page(title, description, body, depth=0, canonical_path="", body_class=""):
 <meta property="og:image" content="{site}assets/og-cover.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="627">
-<meta property="og:image:alt" content="Emmanuel Balogun, GRC enthusiast: five connected GRC assessments">
+<meta property="og:image:alt" content="Emmanuel Balogun, GRC analyst: five connected GRC assessments">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#14212B">
 <link rel="canonical" href="{site}{canonical_path}">

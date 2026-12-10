@@ -2,7 +2,7 @@
 
 PERSON = {
     "name": "Emmanuel Balogun",
-    "title": "GRC Enthusiast",
+    "title": "GRC Analyst",
     "focus": "Cybersecurity risk, compliance and IT audit",
     "github": "https://github.com/ebalogunGRC",
     "linkedin": "https://www.linkedin.com/in/emmanuel-balogun-616a0137a",  # leave blank to hide
