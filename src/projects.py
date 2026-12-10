@@ -11,6 +11,7 @@ from data_p5_tprm import VENDORS
 from data_p6_cloud import CHECKS
 from data_p7_bcdr import SERVICES
 from data_p8_ai import USECASES
+from data_p9_ssp import SYSTEM, ROLES, INFO_TYPES, ENVIRONMENT, INTERCONNECTIONS, PORTS, CONTROLS as SSP_CONTROLS
 
 RATINGS = {1: "Ineffective", 2: "Needs major improvement", 3: "Needs improvement", 4: "Effective"}
 
@@ -31,12 +32,13 @@ def xref(s, here):
         if not slug:
             for pre, sl in PREFIX.items():
                 if tok.startswith(pre): slug = sl; break
+        if slug and slug not in ORDER: continue  # workstream no longer in the portfolio
         if tok in PROGRAM: label = TITLES[PROGRAM[tok]]
         if slug and slug != here:
             parts.append(f'<a href="../{slug}/">{e(label)}</a>')
         else:
             parts.append(e(label))
-    return ", ".join(parts)
+    return ", ".join(parts) or "—"
 
 def linked_slugs(records, field, here):
     out = []
@@ -46,11 +48,10 @@ def linked_slugs(records, field, here):
             if not slug:
                 for pre, sl in PREFIX.items():
                     if tok.startswith(pre): slug = sl; break
-            if slug and slug != here and slug not in out: out.append(slug)
+            if slug and slug != here and slug in ORDER and slug not in out: out.append(slug)
     return out
 
-ORDER = ["risk-assessment", "gap-assessment", "it-audit", "vulnerability-management",
-         "third-party-risk", "cloud-iam", "business-continuity", "ai-governance"]
+ORDER = ["risk-assessment", "gap-assessment", "it-audit", "vulnerability-management", "third-party-risk"]
 TITLES = {
     "risk-assessment": "Enterprise Cybersecurity Risk Assessment",
     "gap-assessment": "NIST CSF 2.0 Gap Assessment",
@@ -60,6 +61,7 @@ TITLES = {
     "cloud-iam": "Cloud Security & Identity Assessment",
     "business-continuity": "Business Impact Analysis & Recovery Readiness",
     "ai-governance": "AI Governance & Use-Case Risk Review",
+    "system-security-plan": "System Security Plan",
 }
 
 def kv(label, value): return (label, value)
@@ -531,7 +533,7 @@ def spec_tprm():
         rating=(3, "Half the vendors reviewed are well controlled. Six need conditions or remediation, and one handles PHI without a business associate agreement."),
         findings=[("TPR-02","The EHR partner's SOC 2 opinion is qualified","Shared admin accounts at Clinilink, plus an any-to-any VPN tunnel into NovaCare's hub. Approved only with a corrective action plan and network restriction."),
                   ("TPR-06","PHI is in a support tool with no BAA","Agents attach patient documents in Helpdesko. Renewal is blocked until a BAA is signed and retention is limited."),
-                  ("TPR-07","The AI transcription contract allowed model training","An amendment to prohibit training and require US-only processing is a condition of approval (see AI-04)."),
+                  ("TPR-07","The AI transcription contract allowed model training","An amendment to prohibit training and require US-only processing is a condition of approval."),
                   ("TPR-11","Contractor technicians share accounts","Two generic remote-support accounts with no session recording. Access suspended until named accounts with MFA are issued.")],
         charts=charts,
         reg=register(vs, cols, detail, filters, "../../downloads/05-vendor-reviews.csv", "Search vendors, findings, conditions…", noun="vendors"),
@@ -725,6 +727,7 @@ def spec_ai():
     )
 
 def make_donut(slug):
+    if slug == "system-security-plan": return _ssp_donut()
     C = Counter
     if slug == "risk-assessment":
         c = C(r["status"] for r in RISKS)
@@ -765,7 +768,124 @@ def make_donut(slug):
             ("Under review", c["Under review"], "--none", "status:Under review"), ("Paused", c["Paused"], "--high", "status:Paused"),
             ("Prohibited", c["Prohibited"], "--crit", "status:Prohibited")], "AI Review Board outcome for each use case.")
 
-SPECS = [spec_risk, spec_csf, spec_audit, spec_vuln, spec_tprm, spec_cloud, spec_bcdr, spec_ai]
+def _tbl(head, rows, cls="reg static"):
+    h = "".join(f"<th>{e(x)}</th>" for x in head)
+    b = "".join("<tr>" + "".join(f"<td>{c}</td>" for c in r) + "</tr>" for r in rows)
+    return f'<div class="tablewrap"><table class="{cls}"><thead><tr>{h}</tr></thead><tbody>{b}</tbody></table></div>'
+
+def spec_ssp():
+    cs = SSP_CONTROLS
+    st = Counter(c["status"] for c in cs)
+    order = ["Implemented", "Partially implemented", "Planned", "Inherited"]
+    segc = {"Implemented": "seg-low", "Partially implemented": "seg-mod", "Planned": "seg-none", "Inherited": "seg-info"}
+    fams = []
+    for c in cs:
+        if c["family"] not in fams: fams.append(c["family"])
+    famcode = {c["family"]: c["fcode"] for c in cs}
+    SHORT = {"Access Control": "Access Control", "Awareness and Training": "Training", "Audit and Accountability": "Audit & Logging",
+             "Assessment, Authorization, and Monitoring": "Monitoring", "Configuration Management": "Configuration",
+             "Contingency Planning": "Contingency", "Identification and Authentication": "Authentication", "Incident Response": "Incident Response",
+             "Physical and Environmental Protection": "Physical", "Planning": "Planning", "Personnel Security": "Personnel",
+             "Risk Assessment": "Risk Assessment", "System and Services Acquisition": "Acquisition", "System and Communications Protection": "Communications",
+             "System and Information Integrity": "Integrity", "Program Management": "Program Mgmt"}
+    byf = hbars([(f'{famcode[f]} · {SHORT.get(f, f)}', [(sum(1 for c in cs if c["family"] == f and c["status"] == s), segc[s], s) for s in order],
+                  f'{sum(1 for c in cs if c["family"]==f and c["status"] in ("Implemented","Inherited"))}/{sum(1 for c in cs if c["family"]==f)}',
+                  f"family:{f}") for f in fams])
+    lvl = {"Low": "low", "Moderate": "mod", "High": "crit"}
+    fips_rows = [[e(n), pill(cc, lvl[cc]), pill(ii, lvl[ii]), pill(aa, lvl[aa]), f'<span class="muted">{e(why)}</span>'] for n, cc, ii, aa, why in INFO_TYPES]
+    fips_rows.append(["<b>System (high-water mark)</b>", pill("Moderate", "mod"), pill("Moderate", "mod"), pill("Moderate", "mod"),
+                      "<b>Overall categorization: Moderate</b>"])
+    charts = f"""<div class="charts one">
+<div class="panel"><h3>FIPS 199 security categorization</h3><p class="sub">Impact level for confidentiality, integrity and availability of each information type. The system takes the highest level in each column.</p>
+{_tbl(["Information type", "Confidentiality", "Integrity", "Availability", "Rationale"], fips_rows)}</div>
+<div class="panel"><h3>Implementation status by control family</h3><p class="sub">The figure on the right is controls fully in place (implemented or inherited). Select a family to filter the control register.</p>{byf}
+{legend([("Implemented","seg-low"),("Partially implemented","seg-mod"),("Planned","seg-none"),("Inherited from AWS","seg-info")])}</div>
+</div>"""
+    roles = _tbl(["Role", "Held by", "Responsibility"], [[f"<b>{e(a)}</b>", e(b), e(c)] for a, b, c in ROLES])
+    env = _tbl(["Component", "Description"], [[f"<b>{e(a)}</b>", e(b)] for a, b in ENVIRONMENT])
+    ic = _tbl(["Connection", "Organization", "Type", "Data exchanged", "Agreement", "Signed", "FIPS 199", "Status", "Related"],
+              [[f"<b>{e(n)}</b>", e(o), e(t), e(d), e(a), e(fmt_date(dt)), e(f), e(stt), xref(lk, "system-security-plan")]
+               for n, o, t, d, a, dt, f, stt, lk in INTERCONNECTIONS])
+    ports = _tbl(["Service", "Port", "Protocol", "Direction", "Purpose and restriction"],
+                 [[f"<b>{e(a)}</b>", f'<span class="mono">{e(b)}</span>', e(c), (pill(d, "crit") if d == "Not permitted" else e(d)), e(x)] for a, b, c, d, x in PORTS])
+    extra = f"""<section class="p-section" id="system" aria-labelledby="h-sys"><div class="wrap">
+<h2 id="h-sys">System description</h2>
+<div class="method"><div><h3>Purpose</h3><p>{e(SYSTEM["purpose"])}</p><h3 style="margin-top:20px">Authorization boundary</h3><p>{e(SYSTEM["boundary"])}</p></div>
+<div><h3>System identification</h3><table><tbody>
+<tr><th>System name</th><td>{e(SYSTEM["name"])} ({e(SYSTEM["abbr"])})</td></tr>
+<tr><th>Categorization</th><td>Moderate (FIPS 199)</td></tr><tr><th>Operational status</th><td>{e(SYSTEM["status"])}</td></tr>
+<tr><th>Plan version</th><td>{e(SYSTEM["version"])}, {e(SYSTEM["date"])}</td></tr><tr><th>Next review</th><td>{e(SYSTEM["next_review"])}</td></tr>
+</tbody></table></div></div>
+<h3 style="margin:28px 0 12px">Roles and responsibilities</h3>{roles}
+<h3 style="margin:28px 0 12px">System environment</h3>{env}
+</div></section>
+<section class="p-section" id="interconnections" aria-labelledby="h-ic"><div class="wrap">
+<h2 id="h-ic">Interconnections and information sharing</h2>
+<p class="sub">Every external connection that exchanges data with NPSP, with its governing agreement.</p>{ic}
+<h3 style="margin:28px 0 12px">Ports, protocols and services</h3>
+<p class="sub">Only these services cross the system boundary. Anything not listed is denied by default.</p>{ports}
+</div></section>"""
+    sc = {"Implemented": "low", "Partially implemented": "mod", "Planned": "plain", "Inherited": "plain"}
+    cols = [
+        dict(key="id", label="Control", html=lambda c: e(c["id"]), cls="id", sort=lambda c: f'{c["fcode"]}-{c["id"].split("-")[1].zfill(6)}'),
+        dict(key="name", label="Name", html=lambda c: f'<b>{e(c["name"])}</b><br><span class="muted">{e(c["family"])}</span>'),
+        dict(key="status", label="Status", html=lambda c: pill(c["status"], sc[c["status"]]), sort=lambda c: order.index(c["status"])),
+        dict(key="resp", label="Responsibility", html=lambda c: e(c["resp"])),
+        dict(key="links", label="Related findings", html=lambda c: xref(c["links"], "system-security-plan")),
+    ]
+    detail = [
+        ("Implementation statement", lambda c: e(c["impl"]), True),
+        ("Responsibility", lambda c: {"NovaCare": "NovaCare operates this control.", "Shared": "Shared: AWS provides the capability; NovaCare configures and operates it.", "AWS": "Inherited from AWS, verified through its SOC 2 Type II report."}[c["resp"]], False),
+        ("Related findings", lambda c: xref(c["links"], "system-security-plan"), False),
+    ]
+    filters = [("family", "Family", fams, lambda c: c["family"]), ("status", "Status", order, lambda c: c["status"]),
+               ("resp", "Responsibility", ["NovaCare", "Shared", "AWS"], lambda c: c["resp"])]
+    csv = (["Control", "Family", "Name", "Status", "Responsibility", "Implementation statement", "Related"],
+           [[c["id"], c["family"], c["name"], c["status"], c["resp"], c["impl"], c["links"]] for c in cs])
+    full = st["Implemented"] + st["Inherited"]
+    return dict(
+        slug="system-security-plan", kicker="Security documentation",
+        lede=f"The System Security Plan for the {SYSTEM['name']}, the system that stores and processes NovaCare's patient data. It defines the system boundary and FIPS 199 categorization, documents interconnections and permitted services, and states how {len(cs)} NIST SP 800-53 controls are implemented, with gaps tied to the findings in the other eight projects.",
+        frameworks=["NIST SP 800-18 Rev. 1", "NIST SP 800-53 Rev. 5", "FIPS 199", "NIST SP 800-37 (RMF)", "HIPAA Security Rule"],
+        period=f"Version {SYSTEM['version']}, {SYSTEM['date']}",
+        glance=[("Objective", "Document how NPSP is protected so the Authorizing Official can make an informed decision to operate it."),
+                ("Scope", "Six production AWS accounts, the identity tenant, the deployment pipeline and two on-premises components, as defined in the authorization boundary."),
+                ("Approach", "Categorized the system under FIPS 199, selected controls from the Moderate baseline, and wrote implementation statements from evidence gathered in the other assessments."),
+                ("Criteria", "NIST SP 800-18 structure; NIST SP 800-53 Rev. 5 control language; partially implemented controls must have a POA&M entry.")],
+        kpis=[(str(len(cs)), "controls documented across " + str(len(fams)) + " families", False),
+              (str(full), "fully in place (implemented or inherited)", False),
+              (str(st["Partially implemented"]), "partially implemented, each tied to a finding", True),
+              ("Moderate", "FIPS 199 system categorization", False)],
+        rating_title="Authorization readiness", rating_label="Ready with conditions",
+        rating=(3, f"{full} of {len(cs)} controls are fully in place. Every partial control has an owner and a POA&M entry, so the Authorizing Official can approve operation with conditions while remediation continues."),
+        findings=[("FIPS 199", "Categorized Moderate because of patient data", "PHI confidentiality and the integrity of lab results drive a Moderate rating across all three objectives. No information type reached High."),
+                  ("IA-2, AC-6", "Identity controls are the main gap", "MFA covers everyone, but privileged access is permanent and phishable. These two controls carry the highest-scored risk in the register (R-01)."),
+                  ("CP-9, CP-10", "Backup and recovery are only partly in place", "Backups lack immutability and the EHR hub recovered in 31 hours against a 4-hour objective."),
+                  ("PE-3, PE-6", "Physical security is inherited from AWS", "Data center controls come from AWS and are verified through its SOC 2 report, so NovaCare documents them as inherited rather than implemented.")],
+        charts=charts, extra=extra,
+        reg=register(cs, cols, detail, filters, "../../downloads/09-ssp-controls.csv", "Search controls, statements, findings…", noun="controls"),
+        csv=("downloads/09-ssp-controls.csv",) + csv,
+        method_steps=["Define the system, its purpose and its authorization boundary with the System Owner.",
+                      "Identify information types and categorize each under FIPS 199; take the high-water mark.",
+                      "Select controls from the NIST SP 800-53 Moderate baseline and note which are inherited.",
+                      "Write an implementation statement for each control from evidence, not intent.",
+                      "Mark partially implemented and planned controls and link each to a POA&M entry.",
+                      "Submit to the Authorizing Official; review annually and after significant change."],
+        criteria=("Implementation status", ["Status", "Meaning"],
+                  [["Implemented", "In place and operating as described, with evidence"],
+                   ["Partially implemented", "Some parts in place; the gap is tracked in the POA&M"],
+                   ["Planned", "Not yet in place; scheduled with an owner and date"],
+                   ["Inherited", "Provided by another system or provider (here, AWS) and verified"]]),
+    )
+
+def _ssp_donut():
+    c = Counter(x["status"] for x in SSP_CONTROLS)
+    return donut("Implementation status", "controls", [("Implemented", c["Implemented"], "--low", "status:Implemented"),
+        ("Partially implemented", c["Partially implemented"], "--mod", "status:Partially implemented"),
+        ("Planned", c["Planned"], "--none", "status:Planned"), ("Inherited from AWS", c["Inherited"], "--info", "status:Inherited")],
+        "Status of each control in this plan.")
+
+SPECS = [spec_risk, spec_csf, spec_audit, spec_vuln, spec_tprm]
 
 # ---------------------------------------------------------------- render
 def render_project(p, idx, all_specs):
@@ -788,8 +908,8 @@ def render_project(p, idx, all_specs):
     if prev_s: pager += f'<a href="../{prev_s["slug"]}/"><span>← Previous · {idx:02d}</span>{e(TITLES[prev_s["slug"]])}</a>'
     if next_s: pager += f'<a class="next" href="../{next_s["slug"]}/"><span>Next · {idx+2:02d} →</span>{e(TITLES[next_s["slug"]])}</a>'
     fw = "".join(f'<span class="chip">{e(f)}</span>' for f in p["frameworks"])
-    rating_panel = (f'<div class="panel"><h3>Overall rating</h3><div class="rating" style="border:0;padding:0">'
-                    f'<div class="scale r{level}">{scale}</div><strong>{e(RATINGS[level])}</strong><p>{e(rtext)}</p></div>'
+    rating_panel = (f'<div class="panel"><h3>{e(p.get("rating_title", "Overall rating"))}</h3><div class="rating" style="border:0;padding:0">'
+                    f'<div class="scale r{level}">{scale}</div><strong>{e(p.get("rating_label", RATINGS[level]))}</strong><p>{e(rtext)}</p></div>'
                     f'<h3 style="margin-top:6px">Top issues</h3><ul class="topissues">'
                     + "".join(f'<li><span class="ref">{e(r)}</span><a href="#findings">{e(t)}</a></li>' for r, t, _ in p["findings"][:3])
                     + '</ul></div>')
@@ -811,6 +931,7 @@ def render_project(p, idx, all_specs):
 {p["charts"]}
 </div></section>
 
+{p.get("extra", "")}
 <section class="p-section" id="findings" aria-labelledby="h-concl"><div class="wrap">
 <h2 id="h-concl">Key findings</h2>
 <div class="keyfindings">{finds}</div>
@@ -847,7 +968,8 @@ def render_project(p, idx, all_specs):
 
 RECORDS = {"risk-assessment": (RISKS, "links"), "gap-assessment": (OUTCOMES, "links"), "it-audit": (CONTROLS, "links"),
            "vulnerability-management": (FINDINGS, "links"), "third-party-risk": (VENDORS, "links"), "cloud-iam": (CHECKS, "links"),
-           "business-continuity": (SERVICES, "links"), "ai-governance": (USECASES, "links")}
+           "business-continuity": (SERVICES, "links"), "ai-governance": (USECASES, "links"),
+           "system-security-plan": (SSP_CONTROLS, "links")}
 
 def build_projects():
     specs = [f() for f in SPECS]

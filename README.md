@@ -2,7 +2,7 @@
 
 **Live site:** https://ebalogungrc.github.io/GRC---PORTFOLIO/
 
-A complete security assurance program for one fictional healthcare company, **NovaCare Health Technologies**. Eight connected assessments cover risk, compliance, audit, vulnerability management, vendors, cloud and identity, resilience, and AI. Every finding links to a risk ID, an owner and a due date, and every register downloads as CSV.
+A complete security assurance program for one fictional healthcare company, **NovaCare Health Technologies**. Five connected assessments cover enterprise risk, NIST CSF 2.0 compliance, IT general controls audit, vulnerability management and third-party risk. Every finding links to a risk ID, an owner and a due date, and every register downloads as CSV.
 
 | # | Assessment | Frameworks | Records |
 |---|---|---|---|
@@ -11,11 +11,8 @@ A complete security assurance program for one fictional healthcare company, **No
 | 03 | [IT General Controls Audit](https://ebalogungrc.github.io/GRC---PORTFOLIO/projects/it-audit/) | COSO, SP 800-53, SOC 2 TSC, IIA Standards | 14 controls |
 | 04 | [Vulnerability Management & POA&M](https://ebalogungrc.github.io/GRC---PORTFOLIO/projects/vulnerability-management/) | NIST SP 800-40, CVSS v3.1 | 16 items |
 | 05 | [Third-Party Risk Management Review](https://ebalogungrc.github.io/GRC---PORTFOLIO/projects/third-party-risk/) | CSF GV.SC, SP 800-161, SOC 2, SIG, HIPAA | 12 vendors |
-| 06 | [Cloud Security & Identity Assessment](https://ebalogungrc.github.io/GRC---PORTFOLIO/projects/cloud-iam/) | CIS AWS v3.0.0, CISA SCuBA, SP 800-53 | 15 controls |
-| 07 | [Business Impact Analysis & Recovery Readiness](https://ebalogungrc.github.io/GRC---PORTFOLIO/projects/business-continuity/) | NIST SP 800-34, ISO 22301, HIPAA | 10 services |
-| 08 | [AI Governance & Use-Case Risk Review](https://ebalogungrc.github.io/GRC---PORTFOLIO/projects/ai-governance/) | NIST AI RMF, ISO/IEC 42001 | 10 use cases |
 
-Each assessment page includes the scope and criteria, an overall rating, key findings, analysis charts, a searchable register with full records (audit findings use condition, criteria, cause and effect), and the method used.
+Each project page includes the scope and criteria, an overall rating, key findings, analysis charts, a searchable register with full records (audit findings use condition, criteria, cause and effect), and the method used.
 
 ## Repository layout
 

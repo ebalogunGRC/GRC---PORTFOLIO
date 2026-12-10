@@ -2,17 +2,16 @@
 
 PERSON = {
     "name": "Emmanuel Balogun",
-    "title": "GRC Analyst",
+    "title": "GRC Enthusiast",
     "focus": "Cybersecurity risk, compliance and IT audit",
     "github": "https://github.com/ebalogunGRC",
     "linkedin": "https://www.linkedin.com/in/emmanuel-balogun-616a0137a",  # leave blank to hide
     "email": "",             # e.g. "you@example.com" — leave blank to hide
     "resume": "",            # e.g. "assets/Emmanuel-Balogun-Resume.pdf" — leave blank to hide
-    "location": "Washington State · open to remote",
+    "location": "Oak Harbor, Washington · open to remote roles",
     "headshot": "https://avatars.githubusercontent.com/u/281046980?v=4",
     "credentials": [
         ("CompTIA Security+", "Certified"),
-        ("ISACA CISA", "In progress"),
         ("M.S. Management Information Systems", "Texas Southern University"),
     ],
 }

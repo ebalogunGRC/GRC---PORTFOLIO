@@ -40,6 +40,11 @@ def page(title, description, body, depth=0, canonical_path="", body_class=""):
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(description)}">
 <meta property="og:url" content="{site}{canonical_path}">
+<meta property="og:image" content="{site}assets/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Emmanuel Balogun, GRC enthusiast: five connected GRC assessments">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#14212B">
 <link rel="canonical" href="{site}{canonical_path}">
 <link rel="icon" href="{FAVICON}">
@@ -68,7 +73,7 @@ DISCLOSURE = (f"{COMPANY['name']} is a fictional company. Every record on this s
               "assessment methods and deliverables. It does not describe a real organization, client or audit.")
 
 def footer():
-    return f"""<footer class="site"><div class="wrap"><p>{e(DISCLOSURE)}</p><p>© 2026 {e(PERSON['name'])}</p></div></footer>"""
+    return f"""<footer class="site"><div class="wrap"><p>© 2026 {e(PERSON['name'])}</p></div></footer>"""
 
 def write(rel, content):
     path = os.path.join(OUT, rel)

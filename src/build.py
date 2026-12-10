@@ -35,6 +35,7 @@ ONE_LINE = {
  "cloud-iam": "15 Entra ID, Microsoft 365 and AWS controls tested against CIS and CISA SCuBA baselines from configuration evidence.",
  "business-continuity": "MTD, RTO and RPO agreed with business owners for 10 services, compared with results of timed recovery tests.",
  "ai-governance": "An AI use-case inventory, risk tiering, NIST AI RMF gap review and AI Review Board decisions, including shadow AI.",
+ "system-security-plan": "An SSP for the patient platform: FIPS 199 categorization, authorization boundary, interconnections, ports and 33 NIST SP 800-53 control implementation statements.",
 }
 
 nav = [("About", "#top"), ("Work", "#work"), ("Method", "#method"), ("Contact", "#contact")]
@@ -66,17 +67,17 @@ email_line = (f'<p>Email: <span class="copy">{e(PERSON["email"])}</span></p>' if
 
 li_btn = (f'<a class="btn ghost" href="{e(PERSON["linkedin"])}" target="_blank" rel="noopener">LinkedIn</a>' if PERSON["linkedin"] else "")
 creds_html = "".join(f'<span class="cred"><i class="{"prog" if "progress" in b.lower() else ""}"></i><b>{e(a)}</b><span>{e(b)}</span></span>' for a, b in PERSON["credentials"])
-total_records = len(RISKS)+len(OUTCOMES)+len(CONTROLS)+len(FINDINGS)+len(VENDORS)+len(CHECKS)+len(SERVICES)+len(USECASES)
+total_records = len(RISKS)+len(OUTCOMES)+len(CONTROLS)+len(FINDINGS)+len(VENDORS)
 
 body = f"""{topbar(0, nav)}
 <main id="main">
 <section class="hero" id="top"><div class="wrap">
 <div class="me">
 <div class="me-id"><div class="photo"><img src="{e(PERSON["headshot"])}" alt="Portrait of {e(PERSON["name"])}" width="132" height="132" data-fallback="EB"></div>
-<div><h1>{e(PERSON["name"])}</h1><div class="role">GRC Analyst · Risk, Compliance &amp; IT Audit</div><div class="loc">{e(PERSON["location"])}</div></div></div>
+<div><h1>{e(PERSON["name"])}</h1><div class="role">GRC Enthusiast · 5 years experience</div><div class="loc">{e(PERSON["location"])}</div></div></div>
 <p class="thesis">I turn security gaps into <em>decisions leaders can act on.</em></p>
-<p class="bio">I've spent about four years in enterprise IT, most recently as a help desk analyst handling access requests, account lifecycle and endpoint issues. That work showed me where controls break down in practice: the leaver account nobody disabled, the admin role nobody reviewed, the backup nobody tested. I now apply that view to governance, risk and compliance.</p>
-<p class="bio">This portfolio is a complete security assurance program for one fictional healthcare company: eight connected assessments and {total_records} documented records, each tied to a risk, an owner and a date.</p>
+<p class="bio">I've spent about five years in enterprise IT, most recently as a help desk analyst handling access requests, account lifecycle and endpoint issues. That work showed me where controls break down in practice: the leaver account nobody disabled, the admin role nobody reviewed, the backup nobody tested. I now apply that view to governance, risk and compliance.</p>
+<p class="bio">This portfolio is a complete security assurance program for one fictional healthcare company: five connected assessments and {total_records} documented records, each tied to a risk, an owner and a date.</p>
 <div class="creds">{creds_html}</div>
 <div class="hero-actions"><a class="btn" href="#work">View the dashboards</a>{li_btn}<a class="btn ghost" href="{e(PERSON["github"])}" target="_blank" rel="noopener">GitHub</a></div>
 </div>
@@ -87,15 +88,15 @@ body = f"""{topbar(0, nav)}
 </div></section>
 
 <section class="band" id="engagement" aria-labelledby="h-eng"><div class="wrap">
-<div class="section-head"><span class="label">The engagement</span><h2 id="h-eng">One company, one program, eight workstreams</h2>
-<p>Instead of eight unrelated exercises, every project assesses the same organization. Findings reference each other the way they would in a real program, and they all roll up to one enterprise risk register.</p></div>
+<div class="section-head"><span class="label">The engagement</span><h2 id="h-eng">One company, one program, five workstreams</h2>
+<p>Instead of five unrelated exercises, every project assesses the same organization. Findings reference each other the way they would in a real program, and they all roll up to one enterprise risk register.</p></div>
 <div class="engage">
 <div style="display:grid;gap:14px"><h3>{e(COMPANY["name"])}</h3><p>{e(COMPANY["summary"])}</p></div>
 <dl class="facts">{facts}</dl>
 </div>
 <div class="flow" role="list">
-<div role="listitem"><span class="arrow">Assess</span><h3>Control posture</h3><ul>{plinks(["gap-assessment","it-audit","cloud-iam"])}</ul></div>
-<div role="listitem"><span class="arrow">Extend</span><h3>Beyond the perimeter</h3><ul>{plinks(["third-party-risk","business-continuity","ai-governance"])}</ul></div>
+<div role="listitem"><span class="arrow">Assess</span><h3>Control posture</h3><ul>{plinks(["gap-assessment","it-audit"])}</ul></div>
+<div role="listitem"><span class="arrow">Extend</span><h3>Beyond the perimeter</h3><ul>{plinks(["third-party-risk"])}</ul></div>
 <div role="listitem"><span class="arrow">Track</span><h3>Remediation</h3><ul>{plinks(["vulnerability-management"])}</ul></div>
 <div role="listitem"><span class="arrow">Decide →</span><h3>Enterprise risk register</h3><ul>{plinks(["risk-assessment"])}</ul><p style="font-size:0.9rem" class="muted">Every finding traces to a risk ID with an owner, a treatment and a target residual score.</p></div>
 </div>
@@ -130,20 +131,20 @@ body = f"""{topbar(0, nav)}
 <div class="skills">
 <div><h3>Risk management</h3><ul>
 <li>Risk assessment <span>· NIST SP 800-30, 5×5 scoring</span></li><li>Risk treatment and acceptance</li><li>Third-party risk <span>· SOC 2 report review, SIG, BAAs</span></li>
-<li>Business impact analysis <span>· MTD, RTO, RPO</span></li><li>AI risk <span>· NIST AI RMF, ISO/IEC 42001</span></li></ul></div>
+</ul></div>
 <div><h3>Compliance and audit</h3><ul>
 <li>NIST CSF 2.0 and SP 800-53 Rev. 5</li><li>ISO/IEC 27001:2022 Annex A</li><li>HIPAA Security Rule</li><li>SOC 2 Trust Services Criteria</li>
 <li>ITGC testing <span>· sampling, workpapers, findings</span></li><li>POA&amp;M and remediation tracking</li></ul></div>
 <div><h3>Technical foundation</h3><ul>
-<li>Entra ID and Active Directory <span>· access lifecycle, MFA, PIM</span></li><li>AWS security <span>· IAM, CloudTrail, CIS benchmark</span></li>
-<li>Microsoft 365 and Intune</li><li>Vulnerability management <span>· CVSS, SLAs</span></li><li>Enterprise IT support <span>· ~4 years</span></li></ul></div>
+<li>Entra ID and Active Directory <span>· access lifecycle, MFA, PIM</span></li>
+<li>Microsoft 365 and Intune</li><li>Vulnerability management <span>· CVSS, SLAs</span></li><li>Enterprise IT support <span>· ~5 years</span></li></ul></div>
 </div>
 </div></section>
 
 <section class="contact" id="contact" aria-labelledby="h-contact"><div class="wrap">
 <span class="label" style="color:var(--gold)">Contact</span>
 <h2 id="h-contact">Let's talk about your GRC team.</h2>
-<p>I'm open to GRC analyst, IT risk, compliance and IT audit roles, remote or in the Pacific Northwest. LinkedIn is the fastest way to reach me.</p>
+<p>I'm open to GRC analyst, IT risk, compliance and IT audit roles, fully remote. LinkedIn is the fastest way to reach me.</p>
 {email_line}
 <div class="contact-links">{"".join(contact_items)}</div>
 </div></section>
@@ -151,7 +152,7 @@ body = f"""{topbar(0, nav)}
 {footer()}"""
 
 write("index.html", page(f"{PERSON['name']} | GRC Portfolio",
-      f"{PERSON['name']}, GRC analyst. Eight connected security assessments for a fictional healthcare company: risk, NIST CSF 2.0, ITGC audit, vulnerability POA&M, vendor risk, cloud and identity, BIA, and AI governance.",
+      f"{PERSON['name']}, GRC enthusiast with 5 years experience. Five connected GRC assessments for a fictional healthcare company: enterprise risk, NIST CSF 2.0 gap assessment, ITGC audit, vulnerability management and third-party risk.",
       body, depth=0))
 
 # 404 page for GitHub Pages
