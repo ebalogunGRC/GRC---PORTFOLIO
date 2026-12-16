@@ -1,0 +1,12 @@
+Privileged accounts reviewed: 8
+Findings: 9
+  [CRITICAL] R1 terminated_user_with_access       ben.okafor@aws-prod — Terminated 2026-11-28 (17 days ago); last used 2026-11-25
+  [CRITICAL] R1 terminated_user_with_access       fay.mensah@aws-prod — Terminated 2026-12-10 (5 days ago); last used 2026-12-09
+  [HIGH    ] R2 orphaned_privileged_account       svc-reconcile@payments-db — No HR match; no named owner
+  [HIGH    ] R5 segregation_of_duties_conflict    eli.novak@github — Holds ['org-owner'] and ['DeployApprover']: can change and approve their own deployments
+  [MEDIUM  ] R3 unapproved_privileged_access      ben.okafor@aws-prod — Granted 2024-06-11 by cto@datastream.example; no approval ticket
+  [MEDIUM  ] R3 unapproved_privileged_access      chen.li@k8s-prod — Granted 2026-12-12 by chen.li@datastream.example (self-granted); no approval ticket
+  [MEDIUM  ] R3 unapproved_privileged_access      svc-reconcile@payments-db — Granted 2023-09-09 by unknown; no approval ticket
+  [MEDIUM  ] R3 unapproved_privileged_access      eli.novak@aws-prod — Granted 2025-05-05 by ana.ruiz@datastream.example; no approval ticket
+  [LOW     ] R4 dormant_privileged_access         dana.kim@payments-db — Last used 2026-07-01 (167 days)
+Written: output/findings.csv, output/evidence.json

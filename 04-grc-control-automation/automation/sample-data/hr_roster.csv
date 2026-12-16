@@ -1,0 +1,8 @@
+employee_id,name,email,status,termination_date,manager_email,department
+E1001,Ana Ruiz,ana.ruiz@datastream.example,active,,cto@datastream.example,Platform
+E1002,Ben Okafor,ben.okafor@datastream.example,terminated,2026-11-28,cto@datastream.example,Platform
+E1003,Chen Li,chen.li@datastream.example,active,,ana.ruiz@datastream.example,Platform
+E1004,Dana Kim,dana.kim@datastream.example,active,,ana.ruiz@datastream.example,Payments
+E1005,Eli Novak,eli.novak@datastream.example,active,,ana.ruiz@datastream.example,Payments
+E1006,Fay Mensah,fay.mensah@datastream.example,terminated,2026-12-10,ana.ruiz@datastream.example,Data
+E1007,Gus Patel,gus.patel@datastream.example,active,,cto@datastream.example,SRE

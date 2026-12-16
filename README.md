@@ -1,40 +1,61 @@
-# Emmanuel Balogun — GRC Portfolio
+# GRC Projects: Decisions Under Real Constraints
 
-**Live site:** https://ebalogungrc.github.io/GRC---PORTFOLIO/
+Five governance, risk and compliance projects, each built around a realistic company with real constraints. Every project makes a decision, defends it, and is honest about the risk that remains.
 
-A complete security assurance program for one fictional healthcare company, **NovaCare Health Technologies**. Five connected assessments cover enterprise risk, NIST CSF 2.0 compliance, IT general controls audit, vulnerability management and third-party risk. Every finding links to a risk ID, an owner and a due date, and every register downloads as CSV.
+**Emmanuel Balogun** · GRC Analyst · [LinkedIn](https://www.linkedin.com/in/emmanuel-balogun-616a0137a) · [Main GRC portfolio (NovaCare)](https://ebalogungrc.github.io/GRC---PORTFOLIO/)
 
-| # | Assessment | Frameworks | Records |
-|---|---|---|---|
-| 01 | [Enterprise Cybersecurity Risk Assessment](https://ebalogungrc.github.io/GRC---PORTFOLIO/projects/risk-assessment/) | NIST SP 800-30, SP 800-53, ISO 27001, HIPAA | 25 risks |
-| 02 | [NIST CSF 2.0 Gap Assessment](https://ebalogungrc.github.io/GRC---PORTFOLIO/projects/gap-assessment/) | NIST CSF 2.0, SP 800-53, ISO 27001 | 36 outcomes |
-| 03 | [IT General Controls Audit](https://ebalogungrc.github.io/GRC---PORTFOLIO/projects/it-audit/) | COSO, SP 800-53, SOC 2 TSC, IIA Standards | 14 controls |
-| 04 | [Vulnerability Management & POA&M](https://ebalogungrc.github.io/GRC---PORTFOLIO/projects/vulnerability-management/) | NIST SP 800-40, CVSS v3.1 | 16 items |
-| 05 | [Third-Party Risk Management Review](https://ebalogungrc.github.io/GRC---PORTFOLIO/projects/third-party-risk/) | CSF GV.SC, SP 800-161, SOC 2, SIG, HIPAA | 12 vendors |
+> These projects complete the five exercises in [taimurijlal/GRCProjects](https://github.com/taimurijlal/GRCProjects). The scenarios come from those briefs. All companies are fictional.
 
-Each project page includes the scope and criteria, an overall rating, key findings, analysis charts, a searchable register with full records (audit findings use condition, criteria, cause and effect), and the method used.
+---
 
-## Repository layout
+## The projects
 
-```
-index.html                 Home page
-projects/<name>/index.html One page per assessment
-downloads/*.csv            Register exports
-assets/site.css, site.js   Shared design and register interactions
-src/                       Data and generator (Python 3.12+)
-404.html                   Not-found page for GitHub Pages
-```
+| # | Project | Framework | The decision | Key result |
+|---|---|---|---|---|
+| 01 | [PCI DSS Network Segmentation Review](01-pci-dss-network-segmentation/) | PCI DSS v4.0.1 | Does the segmentation really reduce scope? | **No.** The true CDE spans all 4 zones; 7 findings, 3 High |
+| 02 | [ISO 27001 Statement of Applicability](02-iso27001-statement-of-applicability/) | ISO/IEC 27001:2022 | Which of the 93 controls apply, and can the exclusions be defended? | 83 apply, 10 excluded with full defences, status rated honestly |
+| 03 | [EU AI Act High-Risk Assessment](03-eu-ai-act-high-risk-assessment/) | EU AI Act | Should an AI candidate-screening tool be deployed? | **Not yet.** High-risk; oversight is symbolic; 10 conditions for a pilot |
+| 04 | [GRC Control Automation](04-grc-control-automation/) | SOC 2, PCI DSS | How do we stop failing the privileged access review? | Continuous design + working script that found 9 issues in 8 admin accounts |
+| 05 | [Risk Acceptance Documentation](05-risk-acceptance-documentation/) | Enterprise risk, PCI DSS | Should the CFO accept a shared admin password risk? | Staged fix: $170K now against an expected loss of $2.4–4.2M a year |
 
-## Editing
+---
 
-The HTML is generated from the data files in `src/`. To change a finding, contact details or wording, edit the matching `src/data_*.py` file (contact links are in `src/data_company.py`), then run:
+## What each project includes
+
+Every folder follows the same structure:
 
 ```
-python3 src/build.py
+README.md          The scenario, results at a glance, approach, deliverables and a self-check
+docs/              The deliverables: the documents a GRC team would actually hand over
+docs/reflection.md Answers to the project's reflection questions
+docs/video-walkthrough-script.md   Script for the 5-minute walkthrough video
 ```
 
-No packages are required. Commit the regenerated files.
+Project 04 also has an [`automation/`](04-grc-control-automation/automation/) folder with a Python proof of concept you can run.
 
-## Disclosure
+---
 
-NovaCare Health Technologies is fictional. All records were written for this portfolio to demonstrate assessment methods and deliverables. They do not describe a real organization, client or audit. Vendor names other than AWS and Microsoft are fictional.
+## How I approach GRC work
+
+| Weak GRC work | What these projects do instead |
+|---|---|
+| Accepts documentation at face value | Tests every claim against evidence (Projects 01, 03) |
+| Includes every control "to be safe" | Includes what the business needs and defends what it excludes (Project 02) |
+| Marks controls "implemented" when they're aspirational | Rates status only from evidence (Projects 02, 04) |
+| Says "risk is low" | Shows the likelihood factors and builds impact in dollars (Project 05) |
+| Recommends "fix it" | Gives specific, owned, dated actions, and states the residual risk (all) |
+| Digitizes a spreadsheet | Redesigns the control around its intent (Project 04) |
+
+---
+
+## Skills shown
+
+- **Frameworks:** PCI DSS v4.0.1, ISO/IEC 27001:2022, EU AI Act, SOC 2, NIST
+- **Risk:** likelihood and impact assessment, quantified loss estimates, risk acceptance, residual risk
+- **Audit readiness:** scoping, evidence design, anticipating auditor and QSA questions
+- **Communication:** writing for executives, plain-language risk statements, decision documents
+- **GRC engineering:** control automation design, detection rules, Python
+
+---
+
+*Compliance is not about diagrams or checklists. It's about whether the argument still stands when something goes wrong.*

@@ -1,0 +1,5 @@
+account,system,role,approved_by,approved_on,ticket
+ana.ruiz,aws-prod,AdministratorAccess,cto@datastream.example,2025-03-01,SEC-101
+dana.kim,payments-db,db_owner,ana.ruiz@datastream.example,2025-01-19,SEC-140
+eli.novak,github,org-owner,ana.ruiz@datastream.example,2025-05-04,SEC-155
+fay.mensah,aws-prod,PowerUserAccess,ana.ruiz@datastream.example,2025-08-13,SEC-171

@@ -1,0 +1,25 @@
+{
+  "control": "Privileged access review (SOC 2 CC6.1-CC6.3; PCI DSS 7.2.4, 8.2.5, 8.2.6)",
+  "run_at": "2026-12-15T21:48:32",
+  "as_of": "2026-12-15",
+  "population": {
+    "hr_records": 7,
+    "privileged_accounts": 8,
+    "all_accounts": 9
+  },
+  "inputs_sha256": {
+    "hr_roster.csv": "922e2310f1f3715d37d844462106fddbddb762c20ccae143b89c0f9c96b172a4",
+    "privileged_access.csv": "eee68d35ae012fec95ba780523a9545cdba66198816ed7d0f4081a6bc53d8d27",
+    "approvals.csv": "2b2f67c3e5f3cfaf9937da168c490d959607c51204d71ba862db9ba6a3c3a3c4"
+  },
+  "results_by_rule": {
+    "R1 terminated_user_with_access": 2,
+    "R3 unapproved_privileged_access": 4,
+    "R4 dormant_privileged_access": 1,
+    "R2 orphaned_privileged_account": 1,
+    "R5 segregation_of_duties_conflict": 1
+  },
+  "accounts_with_no_findings": [
+    "ana.ruiz@aws-prod"
+  ]
+}

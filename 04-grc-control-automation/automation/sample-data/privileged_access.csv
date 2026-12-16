@@ -1,0 +1,10 @@
+account,system,role,privilege_level,linked_email,granted_on,granted_by,last_used
+ana.ruiz,aws-prod,AdministratorAccess,admin,ana.ruiz@datastream.example,2025-03-02,cto@datastream.example,2026-12-14
+ben.okafor,aws-prod,AdministratorAccess,admin,ben.okafor@datastream.example,2024-06-11,cto@datastream.example,2026-11-25
+chen.li,k8s-prod,cluster-admin,admin,chen.li@datastream.example,2026-12-12,chen.li@datastream.example,2026-12-13
+dana.kim,payments-db,db_owner,admin,dana.kim@datastream.example,2025-01-20,ana.ruiz@datastream.example,2026-07-01
+svc-reconcile,payments-db,db_owner,admin,,2023-09-09,unknown,2026-12-15
+eli.novak,github,org-owner,admin,eli.novak@datastream.example,2025-05-05,ana.ruiz@datastream.example,2026-12-11
+eli.novak,aws-prod,DeployApprover,admin,eli.novak@datastream.example,2025-05-05,ana.ruiz@datastream.example,2026-12-11
+fay.mensah,aws-prod,PowerUserAccess,admin,fay.mensah@datastream.example,2025-08-14,ana.ruiz@datastream.example,2026-12-09
+gus.patel,aws-prod,ReadOnly,read,gus.patel@datastream.example,2025-02-01,cto@datastream.example,2026-12-15

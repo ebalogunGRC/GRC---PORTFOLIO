@@ -1,0 +1,10 @@
+rule,severity,account,system,role,detail,action,sla_due
+R1 terminated_user_with_access,critical,ben.okafor,aws-prod,AdministratorAccess,Terminated 2026-11-28 (17 days ago); last used 2026-11-25,Disable now; auto-disable after 24h if unresolved; check activity since termination,2026-12-16 00:00
+R3 unapproved_privileged_access,medium,ben.okafor,aws-prod,AdministratorAccess,Granted 2024-06-11 by cto@datastream.example; no approval ticket,Manager must approve within 48h or access is revoked,2026-12-17 00:00
+R3 unapproved_privileged_access,medium,chen.li,k8s-prod,cluster-admin,Granted 2026-12-12 by chen.li@datastream.example (self-granted); no approval ticket,Manager must approve within 48h or access is revoked,2026-12-17 00:00
+R4 dormant_privileged_access,low,dana.kim,payments-db,db_owner,Last used 2026-07-01 (167 days),Recommend removal; manager confirms within 30 days,2027-01-14 00:00
+R2 orphaned_privileged_account,high,svc-reconcile,payments-db,db_owner,No HR match; no named owner,Assign an owner or disable; record justification,2026-12-18 00:00
+R3 unapproved_privileged_access,medium,svc-reconcile,payments-db,db_owner,Granted 2023-09-09 by unknown; no approval ticket,Manager must approve within 48h or access is revoked,2026-12-17 00:00
+R3 unapproved_privileged_access,medium,eli.novak,aws-prod,DeployApprover,Granted 2025-05-05 by ana.ruiz@datastream.example; no approval ticket,Manager must approve within 48h or access is revoked,2026-12-17 00:00
+R1 terminated_user_with_access,critical,fay.mensah,aws-prod,PowerUserAccess,Terminated 2026-12-10 (5 days ago); last used 2026-12-09,Disable now; auto-disable after 24h if unresolved; check activity since termination,2026-12-16 00:00
+R5 segregation_of_duties_conflict,high,eli.novak,github,org-owner,Holds ['org-owner'] and ['DeployApprover']: can change and approve their own deployments,Remove one role or record an approved exception with compensating review,2026-12-18 00:00
