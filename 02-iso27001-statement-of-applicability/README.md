@@ -4,7 +4,6 @@ A risk-driven Statement of Applicability (SoA) for all 93 ISO/IEC 27001:2022 Ann
 
 **Author:** Emmanuel Balogun · GRC Analyst · [LinkedIn](https://www.linkedin.com/in/emmanuel-balogun-616a0137a) · [GRC portfolio](https://ebalogungrc.github.io/GRC---PORTFOLIO/)
 
-> Exercise brief: Project 02 in [taimurijlal/GRCProjects](https://github.com/taimurijlal/GRCProjects/tree/main/02-iso27001-statement-of-applicability). [← All projects](../README.md). The scenario below comes from that brief.
 
 ---
 
@@ -128,3 +127,5 @@ docs/
 ---
 
 *ISO 27001 is not about doing every control. It is about proportionate, defensible security that fits how the business actually works.*
+
+<sub>Scenario adapted from an open practice exercise ([source](https://github.com/taimurijlal/GRCProjects/tree/main/02-iso27001-statement-of-applicability)). Companies are fictional.</sub>

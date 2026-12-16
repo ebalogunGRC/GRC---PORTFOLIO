@@ -2,9 +2,8 @@
 
 A review of whether MidTech's network segmentation really reduces PCI DSS scope, or just looks like it does on a diagram. The segmentation claim is treated as a risk claim that has to survive a QSA's questions.
 
-**Author:** Emmanuel Balogun · GRC Analyst · [LinkedIn](https://www.linkedin.com/in/emmanuel-balogun-616a0137a) · [← All projects](../README.md)
+**Author:** Emmanuel Balogun · GRC Analyst · [LinkedIn](https://www.linkedin.com/in/emmanuel-balogun-616a0137a) · [← All projects](../README.md#case-studies)
 
-> Exercise brief: Project 01 in [taimurijlal/GRCProjects](https://github.com/taimurijlal/GRCProjects/tree/main/01-pci-dss-network-segmentation). The scenario below comes from that brief.
 
 ---
 
@@ -79,3 +78,5 @@ A review of whether MidTech's network segmentation really reduces PCI DSS scope,
 ---
 
 *Segmentation is not a box on a diagram. It is a claim that has to be proven with firewall rules, test results and evidence.*
+
+<sub>Scenario adapted from an open practice exercise ([source](https://github.com/taimurijlal/GRCProjects/tree/main/01-pci-dss-network-segmentation)). Companies are fictional.</sub>

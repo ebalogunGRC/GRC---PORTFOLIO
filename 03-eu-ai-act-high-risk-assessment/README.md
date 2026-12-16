@@ -2,9 +2,8 @@
 
 An assessment of an AI candidate-screening system under the EU AI Act, written as if a regulator were about to review it. It classifies the system, maps the obligations, tests the company's claims, judges whether human oversight is real, and makes a deployment decision.
 
-**Author:** Emmanuel Balogun · GRC Analyst · [LinkedIn](https://www.linkedin.com/in/emmanuel-balogun-616a0137a) · [← All projects](../README.md)
+**Author:** Emmanuel Balogun · GRC Analyst · [LinkedIn](https://www.linkedin.com/in/emmanuel-balogun-616a0137a) · [← All projects](../README.md#case-studies)
 
-> Exercise brief: Project 03 in [taimurijlal/GRCProjects](https://github.com/taimurijlal/GRCProjects/tree/main/03-eu-ai-act-high-risk-assessment). The scenario below comes from that brief.
 
 ---
 
@@ -81,3 +80,5 @@ An assessment of an AI candidate-screening system under the EU AI Act, written a
 ---
 
 *Removing names and photos does not remove bias. A model learns from the decisions it is trained on.*
+
+<sub>Scenario adapted from an open practice exercise ([source](https://github.com/taimurijlal/GRCProjects/tree/main/03-eu-ai-act-high-risk-assessment)). Companies are fictional.</sub>

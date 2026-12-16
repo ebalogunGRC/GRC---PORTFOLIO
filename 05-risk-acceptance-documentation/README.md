@@ -2,9 +2,8 @@
 
 A risk acceptance a CFO can read, understand and sign. It explains a technical gap in plain language, puts a dollar figure on it with the reasoning shown, honestly rates the controls in place, offers real options, and sets conditions and review dates.
 
-**Author:** Emmanuel Balogun · GRC Analyst · [LinkedIn](https://www.linkedin.com/in/emmanuel-balogun-616a0137a) · [← All projects](../README.md)
+**Author:** Emmanuel Balogun · GRC Analyst · [LinkedIn](https://www.linkedin.com/in/emmanuel-balogun-616a0137a) · [← All projects](../README.md#case-studies)
 
-> Exercise brief: Project 05 in [taimurijlal/GRCProjects](https://github.com/taimurijlal/GRCProjects/tree/main/05-risk-acceptance-documentation). The scenario below comes from that brief.
 
 ---
 
@@ -74,3 +73,5 @@ A risk acceptance a CFO can read, understand and sign. It explains a technical g
 ---
 
 *A risk acceptance isn't a way to make a problem go away. It's a record that the right person understood the risk and chose to carry it, for a limited time, on stated conditions.*
+
+<sub>Scenario adapted from an open practice exercise ([source](https://github.com/taimurijlal/GRCProjects/tree/main/05-risk-acceptance-documentation)). Companies are fictional.</sub>

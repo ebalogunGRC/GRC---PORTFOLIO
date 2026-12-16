@@ -2,9 +2,8 @@
 
 A redesign of a quarterly, spreadsheet-based privileged access review into a continuous, automated control. It includes a working proof-of-concept script that runs five detection rules and produces audit evidence.
 
-**Author:** Emmanuel Balogun · GRC Analyst · [LinkedIn](https://www.linkedin.com/in/emmanuel-balogun-616a0137a) · [← All projects](../README.md)
+**Author:** Emmanuel Balogun · GRC Analyst · [LinkedIn](https://www.linkedin.com/in/emmanuel-balogun-616a0137a) · [← All projects](../README.md#case-studies)
 
-> Exercise brief: Project 04 in [taimurijlal/GRCProjects](https://github.com/taimurijlal/GRCProjects/tree/main/04-grc-control-automation). The scenario below comes from that brief.
 
 ---
 
@@ -78,3 +77,5 @@ A redesign of a quarterly, spreadsheet-based privileged access review into a con
 ---
 
 *A control that runs four times a year and fails silently isn't a control. It's a calendar reminder.*
+
+<sub>Scenario adapted from an open practice exercise ([source](https://github.com/taimurijlal/GRCProjects/tree/main/04-grc-control-automation)). Companies are fictional.</sub>
