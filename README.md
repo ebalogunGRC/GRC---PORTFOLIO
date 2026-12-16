@@ -4,10 +4,6 @@ Five governance, risk and compliance projects, each built around a realistic com
 
 **Emmanuel Balogun** · GRC Analyst · [LinkedIn](https://www.linkedin.com/in/emmanuel-balogun-616a0137a) · [Main GRC portfolio (NovaCare)](https://ebalogungrc.github.io/GRC---PORTFOLIO/)
 
-> These projects complete the five exercises in [taimurijlal/GRCProjects](https://github.com/taimurijlal/GRCProjects). The scenarios come from those briefs. All companies are fictional.
-
----
-
 ## The projects
 
 | # | Project | Framework | The decision | Key result |
